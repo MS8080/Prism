@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prism</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn" id="newChatBtn">New Chat</button>
+            </div>
+            <div class="conversations-list" id="conversationsList">
+                <!-- Conversations will be populated here -->
+            </div>
+            <div class="sidebar-footer">
+                <button class="settings-btn" id="settingsBtn">Settings</button>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="chat-header">
+                <div class="model-selector-container">
+                    <label for="modelSelector">Model:</label>
+                    <select id="modelSelector" class="model-selector">
+                        <option value="claude-sonnet-4-5-20250929">Claude Sonnet 4.5</option>
+                    </select>
+                </div>
+                <div class="keyboard-shortcuts-hint">
+                    <span>Press Cmd+K to focus model selector</span>
+                </div>
+            </div>
+
+            <!-- Messages Container -->
+            <div class="messages-container" id="messagesContainer">
+                <div class="welcome-message" id="welcomeMessage">
+                    <h1>Welcome to Prism</h1>
+                    <p>Start a conversation with Claude</p>
+                    <div class="shortcuts-list">
+                        <div class="shortcut-item">
+                            <span class="shortcut-key">Enter</span>
+                            <span class="shortcut-desc">Send message</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-key">Shift + Enter</span>
+                            <span class="shortcut-desc">New line</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-key">Cmd/Ctrl + N</span>
+                            <span class="shortcut-desc">New chat</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-key">Cmd/Ctrl + K</span>
+                            <span class="shortcut-desc">Focus model selector</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-key">Cmd/Ctrl + O</span>
+                            <span class="shortcut-desc">Attach file</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-container">
+                <div class="file-attachments" id="fileAttachments">
+                    <!-- Attached files will appear here -->
+                </div>
+                <div class="input-wrapper">
+                    <button class="attach-btn" id="attachBtn" title="Attach file (Cmd/Ctrl+O)">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.5 9.58333V12.5C17.5 15.2614 15.2614 17.5 12.5 17.5C9.73858 17.5 7.5 15.2614 7.5 12.5V5.83333C7.5 4.00436 8.98795 2.5 10.8333 2.5C12.6787 2.5 14.1667 4.00436 14.1667 5.83333V11.6667C14.1667 12.5871 13.4205 13.3333 12.5 13.3333C11.5795 13.3333 10.8333 12.5871 10.8333 11.6667V5.83333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <textarea
+                        id="messageInput"
+                        class="message-input"
+                        placeholder="Type your message..."
+                        rows="1"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="close-btn" id="closeSettingsBtn">Close</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label for="apiKeyInput">Anthropic API Key</label>
+                    <input
+                        type="password"
+                        id="apiKeyInput"
+                        class="api-key-input"
+                        placeholder="sk-ant-..."
+                    >
+                    <p class="setting-description">
+                        Your API key is stored securely in your system keychain.
+                        Get your API key from the Anthropic Console.
+                    </p>
+                </div>
+                <div class="setting-group">
+                    <h3>Keyboard Shortcuts</h3>
+                    <div class="shortcuts-list">
+                        <div class="shortcut-item">
+                            <span class="shortcut-key">Enter</span>
+                            <span class="shortcut-desc">Send message</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-key">Shift + Enter</span>
+                            <span class="shortcut-desc">New line in message</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-key">Cmd/Ctrl + N</span>
+                            <span class="shortcut-desc">Start new chat</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-key">Cmd/Ctrl + K</span>
+                            <span class="shortcut-desc">Focus model selector</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="shortcut-key">Cmd/Ctrl + O</span>
+                            <span class="shortcut-desc">Open file picker</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="save-btn" id="saveSettingsBtn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
